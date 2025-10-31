@@ -1,0 +1,95 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /spotcashPortalEngine
+spring:
+  application.name: SPOTCASH Portal Engine
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@192.168.0.78:1521:dev
+    username: SPOTCASH_TEST
+    password: SPCASH4YokiUdSdev
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 600000
+      connection-timeout: 30000
+      pool-name: MyHikariCP
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  mail:
+    host: mail.tangazoletu.com
+    port: 587
+    username: bulksms@tangazoletu.com
+    password: prsp@TANGAZOLETU15
+    properties:
+      mail:
+        debug: false
+        transport:
+          protocol: smtp
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          timeout: 5000
+  jpa:
+#    properties:
+#      hibernate:
+#        id:
+#          new_generator_mappings: true
+#          optimizer.pooled.preferred: none
+#    hibernate:
+#      ddl-auto: none
+    show-sql: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+jwt:
+  tokenExpiration: 900000 # time in ms(900000) which translates to 15min.
+  refreshTokenExpiration: 1800000   # time in ms(1800000) which translates to 30min.
+  secretKey: XYZd56777sn233faysdjnujk;
+  signingKey: 4mEYVBZDk2bODbwG|NMsN6twISZ+XJ>A
+encryption:
+  key: S@3Nq71I01nTiAP3
+http:
+  connection:
+    timeout: 600000
+    request:
+      timeout: 60000
+  request:
+    timeout: 60000
+  socket:
+    timeout: 60000
+deposit_microservice_url: http://localhost:8087/deposits/
+ussd:
+  switch:
+    url: http://localhost:8090/spotcash_app_switch/spotcash
+queue-publisher:
+  url: http://localhost/deposit-queuepublisher
+edms:
+  base_url: http://localhost:8077/dms/
+  username: lorna.kimani@tangazoletu.com
+  password: ApiUser@2023
+  org: TANGAZOLETU
+allowedFileTypes: application/vnd.ms-excel,application/ms-excel,application/wps-office.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg,image/png,image/gif,application/pdf,text/plain,text/csv,text/comma-separated-values,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/octet-stream,application/wps-office.xls
+logging:
+  level:
+    com.zaxxer.hikari.HikariConfig: DEBUG
+    com.zaxxer.hikari: TRACE
+#rabbitmq:
+#  exchanges:
+#    -name: DEPOSIT_SERVICE_XML
+#    type: topic
+#    bindings:
+#      - routingKey: DEPOSIT_SERVICE_XML
+#        queues:
+#          - DEPOSIT_SERVICE_XML
+
+
